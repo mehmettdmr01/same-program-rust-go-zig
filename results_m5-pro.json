@@ -1,0 +1,633 @@
+{
+ "machine": "MacBook Air M1 2020, 8 GB",
+ "versions": {
+  "clang": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "go": "go version go1.27.4 darwin/arm64",
+  "zig": "0.17.1",
+  "numpy": "2.5.4 3.13.0"
+ },
+ "load_before": [
+  2.08203125,
+  1.802734375,
+  1.70751953125
+ ],
+ "programs": {
+  "c_naive": {
+   "build_cmd": "clang -O2 -o build/c_naive c/naive.c",
+   "build_s": 0.057,
+   "binary_kb": 33,
+   "times": [
+    0.1379,
+    0.1377,
+    0.1382,
+    0.1376,
+    0.1384,
+    0.1376,
+    0.1385
+   ],
+   "rss_kb": 2704,
+   "sim_ms": [
+    135.705,
+    135.569,
+    136.054,
+    135.404,
+    136.057,
+    135.438,
+    136.219
+   ],
+   "sim_ms_2000": [
+    900.238,
+    897.365,
+    899.436
+   ],
+   "best_s": 0.1376,
+   "median_s": 0.1379,
+   "sim_ms_best": 135.404,
+   "sim_ms_2000_best": 897.365
+  },
+  "c_fast": {
+   "build_cmd": "clang -O2 -o build/c_fast c/fast.c",
+   "build_s": 0.06,
+   "binary_kb": 33,
+   "times": [
+    0.0055,
+    0.0052,
+    0.0058,
+    0.0055,
+    0.0057,
+    0.0055,
+    0.0055
+   ],
+   "rss_kb": 2704,
+   "sim_ms": [
+    3.412,
+    3.41,
+    3.412,
+    3.426,
+    3.428,
+    3.422,
+    3.409
+   ],
+   "sim_ms_2000": [
+    34.608,
+    34.671,
+    34.864
+   ],
+   "best_s": 0.0052,
+   "median_s": 0.0055,
+   "sim_ms_best": 3.409,
+   "sim_ms_2000_best": 34.608
+  },
+  "c_fast_int": {
+   "build_cmd": "clang -O2 -o build/c_fast_int c/fast_int.c",
+   "build_s": 0.061,
+   "binary_kb": 33,
+   "times": [
+    0.0129,
+    0.0129,
+    0.0136,
+    0.0129,
+    0.013,
+    0.0129,
+    0.0131
+   ],
+   "rss_kb": 2720,
+   "sim_ms": [
+    10.865,
+    10.837,
+    11.322,
+    10.862,
+    10.878,
+    10.915,
+    10.873
+   ],
+   "sim_ms_2000": [
+    108.761,
+    108.682,
+    109.883
+   ],
+   "best_s": 0.0129,
+   "median_s": 0.0129,
+   "sim_ms_best": 10.837,
+   "sim_ms_2000_best": 108.682
+  },
+  "c_naive_O3": {
+   "build_cmd": "clang -O3 -o build/c_naive_O3 c/naive.c",
+   "build_s": 0.057,
+   "binary_kb": 33,
+   "times": [
+    0.1391,
+    0.1389,
+    0.1407,
+    0.139,
+    0.138,
+    0.1393,
+    0.1376
+   ],
+   "rss_kb": 2704,
+   "sim_ms": [
+    136.856,
+    136.925,
+    138.454,
+    136.838,
+    135.901,
+    137.126,
+    135.464
+   ],
+   "best_s": 0.1376,
+   "median_s": 0.139,
+   "sim_ms_best": 135.464,
+   "sim_ms_2000_best": null
+  },
+  "c_fast_O3": {
+   "build_cmd": "clang -O3 -o build/c_fast_O3 c/fast.c",
+   "build_s": 0.063,
+   "binary_kb": 33,
+   "times": [
+    0.0059,
+    0.0056,
+    0.0055,
+    0.0056,
+    0.0056,
+    0.0056,
+    0.0058
+   ],
+   "rss_kb": 2720,
+   "sim_ms": [
+    3.644,
+    3.439,
+    3.457,
+    3.483,
+    3.468,
+    3.49,
+    3.435
+   ],
+   "sim_ms_2000": [
+    35.043,
+    35.0,
+    35.111
+   ],
+   "best_s": 0.0055,
+   "median_s": 0.0056,
+   "sim_ms_best": 3.435,
+   "sim_ms_2000_best": 35.0
+  },
+  "rust_naive": {
+   "build_cmd": "rustc -C opt-level=3 -o build/rust_naive rust/naive.rs",
+   "build_s": 0.141,
+   "binary_kb": 501,
+   "times": [
+    0.2125,
+    0.2134,
+    0.2115,
+    0.212,
+    0.2123,
+    0.2121,
+    0.2125
+   ],
+   "rss_kb": 3008,
+   "sim_ms": [
+    209.978,
+    211.116,
+    209.038,
+    209.637,
+    209.908,
+    209.789,
+    210.056
+   ],
+   "sim_ms_2000": [
+    1388.248,
+    1390.443,
+    1388.278
+   ],
+   "best_s": 0.2115,
+   "median_s": 0.2123,
+   "sim_ms_best": 209.038,
+   "sim_ms_2000_best": 1388.248
+  },
+  "rust_fast": {
+   "build_cmd": "rustc -C opt-level=3 -o build/rust_fast rust/fast.rs",
+   "build_s": 0.151,
+   "binary_kb": 501,
+   "times": [
+    0.0061,
+    0.006,
+    0.0063,
+    0.0063,
+    0.0061,
+    0.006,
+    0.0061
+   ],
+   "rss_kb": 3024,
+   "sim_ms": [
+    3.712,
+    3.693,
+    3.699,
+    3.708,
+    3.739,
+    3.717,
+    3.72
+   ],
+   "sim_ms_2000": [
+    37.526,
+    37.888,
+    37.819
+   ],
+   "best_s": 0.006,
+   "median_s": 0.0061,
+   "sim_ms_best": 3.693,
+   "sim_ms_2000_best": 37.526
+  },
+  "rust_fast_i32": {
+   "build_cmd": "rustc -C opt-level=3 -o build/rust_fast_i32 rust/fast_i32.rs",
+   "build_s": 0.151,
+   "binary_kb": 501,
+   "times": [
+    0.0121,
+    0.0124,
+    0.0124,
+    0.0123,
+    0.0123,
+    0.0123,
+    0.0123
+   ],
+   "rss_kb": 3024,
+   "sim_ms": [
+    9.985,
+    10.04,
+    10.091,
+    10.021,
+    10.02,
+    10.033,
+    10.141
+   ],
+   "sim_ms_2000": [
+    100.791,
+    100.901,
+    100.98
+   ],
+   "best_s": 0.0121,
+   "median_s": 0.0123,
+   "sim_ms_best": 9.985,
+   "sim_ms_2000_best": 100.791
+  },
+  "go_naive": {
+   "build_cmd": "go build -o build/go_naive go/naive.go",
+   "build_s": 0.08,
+   "binary_kb": 2407,
+   "times": [
+    0.1798,
+    0.1789,
+    0.1784,
+    0.1795,
+    0.1798,
+    0.1789,
+    0.1801
+   ],
+   "rss_kb": 6032,
+   "sim_ms": [
+    176.247,
+    175.548,
+    175.008,
+    175.915,
+    176.251,
+    175.597,
+    176.699
+   ],
+   "sim_ms_2000": [
+    1279.617,
+    1205.1,
+    1208.701
+   ],
+   "best_s": 0.1784,
+   "median_s": 0.1795,
+   "sim_ms_best": 175.008,
+   "sim_ms_2000_best": 1205.1
+  },
+  "go_fast": {
+   "build_cmd": "go build -o build/go_fast go/fast.go",
+   "build_s": 0.081,
+   "binary_kb": 2423,
+   "times": [
+    0.0538,
+    0.0536,
+    0.0539,
+    0.0535,
+    0.0536,
+    0.0537,
+    0.0538
+   ],
+   "rss_kb": 6032,
+   "sim_ms": [
+    50.365,
+    50.356,
+    50.357,
+    50.254,
+    50.289,
+    50.401,
+    50.312
+   ],
+   "sim_ms_2000": [
+    503.378,
+    505.348,
+    503.79
+   ],
+   "best_s": 0.0535,
+   "median_s": 0.0537,
+   "sim_ms_best": 50.254,
+   "sim_ms_2000_best": 503.378
+  },
+  "go_swar": {
+   "build_cmd": "go build -o build/go_swar go/swar.go",
+   "build_s": 0.081,
+   "binary_kb": 2423,
+   "times": [
+    0.0163,
+    0.0164,
+    0.0162,
+    0.0166,
+    0.0166,
+    0.0162,
+    0.0163
+   ],
+   "rss_kb": 6096,
+   "sim_ms": [
+    13.134,
+    13.187,
+    13.03,
+    13.322,
+    13.199,
+    13.027,
+    13.209
+   ],
+   "sim_ms_2000": [
+    130.995,
+    130.791,
+    130.579
+   ],
+   "best_s": 0.0162,
+   "median_s": 0.0163,
+   "sim_ms_best": 13.027,
+   "sim_ms_2000_best": 130.579
+  },
+  "zig_naive": {
+   "build_cmd": "zig build-exe -O ReleaseFast -femit-bin=build/zig_naive zig/naive.zig",
+   "build_s": 3.922,
+   "binary_kb": 403,
+   "times": [
+    0.1288,
+    0.1291,
+    0.1295,
+    0.1291,
+    0.1291,
+    0.1289,
+    0.129
+   ],
+   "rss_kb": 3072,
+   "sim_ms": [
+    126.274,
+    126.536,
+    126.771,
+    126.469,
+    126.597,
+    126.467,
+    126.447
+   ],
+   "sim_ms_2000": [
+    801.111,
+    811.729,
+    802.38
+   ],
+   "best_s": 0.1288,
+   "median_s": 0.1291,
+   "sim_ms_best": 126.274,
+   "sim_ms_2000_best": 801.111
+  },
+  "zig_fast": {
+   "build_cmd": "zig build-exe -O ReleaseFast -femit-bin=build/zig_fast zig/fast.zig",
+   "build_s": 3.944,
+   "binary_kb": 403,
+   "times": [
+    0.0455,
+    0.0456,
+    0.0456,
+    0.0456,
+    0.0456,
+    0.0454,
+    0.0454
+   ],
+   "rss_kb": 3056,
+   "sim_ms": [
+    43.056,
+    43.166,
+    43.047,
+    43.099,
+    43.146,
+    42.985,
+    43.031
+   ],
+   "sim_ms_2000": [
+    433.317,
+    433.153,
+    433.118
+   ],
+   "best_s": 0.0454,
+   "median_s": 0.0456,
+   "sim_ms_best": 42.985,
+   "sim_ms_2000_best": 433.118
+  },
+  "zig_vector": {
+   "build_cmd": "zig build-exe -O ReleaseFast -femit-bin=build/zig_vector zig/vector.zig",
+   "build_s": 3.947,
+   "binary_kb": 403,
+   "times": [
+    0.007,
+    0.0071,
+    0.0069,
+    0.0069,
+    0.0072,
+    0.0071,
+    0.0071
+   ],
+   "rss_kb": 3072,
+   "sim_ms": [
+    4.633,
+    4.638,
+    4.628,
+    4.622,
+    4.635,
+    4.607,
+    4.643
+   ],
+   "sim_ms_2000": [
+    46.654,
+    46.697,
+    47.192
+   ],
+   "best_s": 0.0069,
+   "median_s": 0.0071,
+   "sim_ms_best": 4.607,
+   "sim_ms_2000_best": 46.654
+  },
+  "zig_naive_safe": {
+   "build_cmd": "zig build-exe -O ReleaseSafe -femit-bin=build/zig_naive_safe zig/naive.zig",
+   "build_s": 4.631,
+   "binary_kb": 532,
+   "times": [
+    0.2161,
+    0.2139,
+    0.2157,
+    0.2152,
+    0.2142,
+    0.2166,
+    0.2177
+   ],
+   "rss_kb": 3136,
+   "sim_ms": [
+    213.589,
+    211.398,
+    213.139,
+    212.681,
+    211.646,
+    214.065,
+    215.147
+   ],
+   "best_s": 0.2139,
+   "median_s": 0.2157,
+   "sim_ms_best": 211.398,
+   "sim_ms_2000_best": null
+  },
+  "c_bitpacked": {
+   "build_cmd": "clang -O2 -o build/c_bitpacked c/bitpacked.c",
+   "build_s": 0.056,
+   "binary_kb": 33,
+   "times": [
+    0.0049,
+    0.0046,
+    0.0047,
+    0.0047,
+    0.0046,
+    0.0047,
+    0.0045
+   ],
+   "rss_kb": 2272,
+   "sim_ms": [
+    2.164,
+    2.161,
+    2.163,
+    2.156,
+    2.165,
+    2.204,
+    2.156
+   ],
+   "sim_ms_2000": [
+    21.59,
+    21.614,
+    21.577
+   ],
+   "best_s": 0.0045,
+   "median_s": 0.0047,
+   "sim_ms_best": 2.156,
+   "sim_ms_2000_best": 21.577
+  },
+  "numpy": {
+   "build_cmd": "",
+   "build_s": 0,
+   "binary_kb": 0,
+   "times": [
+    0.1658,
+    0.1651,
+    0.1672,
+    0.1648,
+    0.1657,
+    0.1655,
+    0.165
+   ],
+   "rss_kb": 31024,
+   "sim_ms": [
+    120.053,
+    119.822,
+    120.567,
+    119.628,
+    119.957,
+    120.01,
+    119.713
+   ],
+   "sim_ms_2000": [
+    1191.85,
+    1193.297,
+    1192.229
+   ],
+   "best_s": 0.1648,
+   "median_s": 0.1655,
+   "sim_ms_best": 119.628,
+   "sim_ms_2000_best": 1191.85
+  },
+  "numpy_four_rolls": {
+   "build_cmd": "",
+   "build_s": 0,
+   "binary_kb": 0,
+   "times": [
+    0.113,
+    0.1137,
+    0.1136,
+    0.1136,
+    0.114,
+    0.1135,
+    0.114
+   ],
+   "rss_kb": 28272,
+   "sim_ms": [
+    74.14,
+    75.064,
+    74.38,
+    74.64,
+    74.818,
+    74.311,
+    74.771
+   ],
+   "sim_ms_2000": [
+    743.015,
+    743.085,
+    743.47
+   ],
+   "best_s": 0.113,
+   "median_s": 0.1136,
+   "sim_ms_best": 74.14,
+   "sim_ms_2000_best": 743.015
+  }
+ },
+ "hello": {
+  "c": {
+   "build_s": 0.043,
+   "binary_kb": 32,
+   "start_ms_best": 1.4,
+   "rss_kb": 1904
+  },
+  "rust": {
+   "build_s": 0.077,
+   "binary_kb": 460,
+   "start_ms_best": 1.8,
+   "rss_kb": 2048
+  },
+  "go": {
+   "build_s": 0.08,
+   "binary_kb": 2356,
+   "start_ms_best": 2.1,
+   "rss_kb": 4896
+  },
+  "zig": {
+   "build_s": 3.713,
+   "binary_kb": 387,
+   "start_ms_best": 1.9,
+   "rss_kb": 2192
+  }
+ },
+ "alive_2000": 8836,
+ "load_after": [
+  2.61083984375,
+  2.03466796875,
+  1.8046875
+ ]
+}
